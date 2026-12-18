@@ -63,7 +63,7 @@ function language_select(): void
 }
 
 $available_languages = get_available_languages();
-$language = array_keys($available_languages)[0];
+$language = isset($available_languages["en"]) ? "en" : array_keys($available_languages)[0];
 
 // The language is stored by Settings, which is not created yet, so the selected one is saved in the bootstrap.
 $posted_language = null;
