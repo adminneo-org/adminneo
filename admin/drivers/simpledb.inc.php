@@ -562,7 +562,7 @@ if (isset($_GET["simpledb"]) && !defined("AdminNeo\DRIVER")) {
 		$query = str_replace('%7E', '~', substr($query, 1));
 		$query .= "&Signature=" . urlencode(base64_encode(hash_hmac('sha1', "POST\n" . preg_replace('~^https?://~', '', $host) . "\n/\n$query", $secret, true)));
 
-		list($file) = get_url($connection->getServiceUrl(), stream_context_create(['http' => [
+		list($file, , $error) = get_url($connection->getServiceUrl(), stream_context_create(['http' => [
 			'method' => 'POST', // may not fit in URL with GET
 			'content' => $query,
 			'ignore_errors' => 1,
@@ -570,7 +570,8 @@ if (isset($_GET["simpledb"]) && !defined("AdminNeo\DRIVER")) {
 			'max_redirects' => 0,
 		]]));
 		if (!$file) {
-			$connection->setError(error_get_last()['message']);
+			// The error is created by PHP, the response of the server is never printed.
+			$connection->setError($error ?: lang('Invalid server or credentials.'));
 			return false;
 		}
 		libxml_use_internal_errors(true);

@@ -7,6 +7,7 @@ AdminNeo 5.9.2
 ### Bugfixes
 
 - ClickHouse: Fix repeating the error of a failed query in the following queries
+- SimpleDB: Fix displaying an unrelated error when the connection fails (regression from 5.9.0)
 
 AdminNeo 5.9.1 (2026-11-16)
 ---------------------------
