@@ -30,6 +30,9 @@ if (isset($_GET["clickhouse"]) && !defined("AdminNeo\DRIVER")) {
 			 */
 			function rootQuery(string $db, string $query)
 			{
+				// Forget the error of the previous query.
+				$this->error = "";
+
 				// A query with a fragment sent by the user is read-only, which disallows also functions accessing other servers.
 				// The server refuses it for a user limited by readonly = 2, which allows these functions, so the query fails on purpose.
 				$url = "$this->serviceUrl/?database=" . urlencode($db) . ($this->untrusted ? "&readonly=1" : "");

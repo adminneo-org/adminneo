@@ -1,6 +1,13 @@
 Changelog
 =========
 
+AdminNeo 5.9.2
+--------------
+
+### Bugfixes
+
+- ClickHouse: Fix repeating the error of a failed query in the following queries
+
 AdminNeo 5.9.1 (2026-11-16)
 ---------------------------
 
