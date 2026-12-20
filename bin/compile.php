@@ -716,7 +716,7 @@ foreach (glob(__DIR__ . "/../plugins/*") as $file_path) {
 	}
 
 	// Print version.
-	$commit_hash = exec("git rev-list HEAD -1 -- $file_path 2> /dev/null");
+	$commit_hash = exec("git rev-list HEAD -1 -- " . escapeshellarg($file_path) . " 2> /dev/null");
 	if ($commit_hash) {
 		$version = exec("git describe --contains $commit_hash 2> /dev/null");
 		$version = $version ? preg_replace('/~.*/', "", $version) : false;
